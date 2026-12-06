@@ -20,14 +20,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const revealElements = document.querySelectorAll(revealSelector);
 
   if (!reduceMotion && "IntersectionObserver" in window) {
-    const parentIndexes = new Map();
+    const groupCounts = new Map();
 
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries, activeObserver) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            activeObserver.unobserve(entry.target);
           }
         });
       },
@@ -39,33 +39,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     revealElements.forEach((element) => {
       const parent = element.parentElement;
-      const index = parentIndexes.get(parent) || 0;
+      const index = groupCounts.get(parent) || 0;
 
-      parentIndexes.set(parent, index + 1);
+      groupCounts.set(parent, index + 1);
       element.style.setProperty(
         "--reveal-delay",
         `${Math.min(index, 4) * 75}ms`
       );
       element.classList.add("reveal-on-scroll");
-      revealObserver.observe(element);
+      observer.observe(element);
     });
   }
 
-  const headers = document.querySelectorAll(".topbar, .site-header");
+  const headers = document.querySelectorAll(".site-header, .topbar");
 
-  const orderButton = document.createElement("a");
-  orderButton.className = "floating-whatsapp";
-  orderButton.href =
+  const whatsappButton = document.createElement("a");
+  whatsappButton.className = "floating-whatsapp";
+  whatsappButton.href =
     "https://wa.me/918336068750?text=" +
     encodeURIComponent(
       "Hello Golden Whisk, I’d like to place an order. Please share the menu and payment details."
     );
-  orderButton.target = "_blank";
-  orderButton.rel = "noopener noreferrer";
-  orderButton.setAttribute("aria-label", "Order from Golden Whisk on WhatsApp");
-  orderButton.innerHTML =
+  whatsappButton.target = "_blank";
+  whatsappButton.rel = "noopener noreferrer";
+  whatsappButton.setAttribute(
+    "aria-label",
+    "Order from Golden Whisk on WhatsApp"
+  );
+  whatsappButton.innerHTML =
     '<span aria-hidden="true">💬</span><span>Order on WhatsApp</span>';
-  document.body.appendChild(orderButton);
+  document.body.appendChild(whatsappButton);
 
   const backToTop = document.createElement("button");
   backToTop.className = "back-to-top";
@@ -82,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       header.classList.toggle("is-scrolled", scrollPosition > 12);
     });
 
-    orderButton.classList.toggle("is-visible", scrollPosition > 160);
+    whatsappButton.classList.toggle("is-visible", scrollPosition > 160);
     backToTop.classList.toggle("is-visible", scrollPosition > 450);
   }
 

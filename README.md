@@ -34,21 +34,10 @@ Golden-Whisk/
 
 ## Built With
 
-## Features
+- HTML5
+- CSS3
+- GitHub Pages (hosting)
 
-- Gentle scroll-in reveal animations for menu items, reviews, and sections
-- Sticky header that gains a soft shadow on scroll
-- Floating WhatsApp order button for quick orders
-- Back-to-top button for longer pages
-- Fully responsive layout for mobile and desktop
-- Respects users' reduced-motion settings for accessibility
-
-## Built With
-
-- HTML5 for structure
-- CSS3 for styling and layout
-- JavaScript (vanilla, no libraries) for interactivity
-- GitHub Pages for free hosting
 ## Run Locally
 
 1. Clone the repository:

@@ -1,268 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="script.js" defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fbf5e9" />
   <title>Our Menu — Golden Whisk</title>
   <link rel="stylesheet" href="styles.css" />
-
-  <style>
-    .menu-hero {
-      min-height: 480px;
-      padding: 4rem 7%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 3rem;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 12% 15%, rgba(215, 125, 98, 0.13), transparent 35%),
-        radial-gradient(ellipse at 85% 90%, rgba(216, 154, 61, 0.16), transparent 38%),
-        var(--cream);
-    }
-
-    .menu-hero h1 {
-      max-width: 600px;
-      margin: 0.8rem 0;
-      font-size: clamp(3.4rem, 7vw, 6rem);
-      font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: -0.05em;
-    }
-
-    .menu-hero h1 em {
-      color: var(--gold);
-      font-weight: 400;
-    }
-
-    .menu-hero-copy {
-      max-width: 460px;
-      margin: 1.4rem 0 1.8rem;
-      color: var(--brown);
-      font: 1rem/1.8 Arial, sans-serif;
-    }
-
-    .menu-hero-art {
-      position: relative;
-      min-height: 390px;
-    }
-
-    .menu-hero-art img {
-      width: 100%;
-      height: 390px;
-      object-fit: cover;
-      border-radius: 48% 48% 8px 8px;
-      box-shadow: 18px 18px 0 rgba(216, 154, 61, 0.22);
-    }
-
-    .art-stamp {
-      position: absolute;
-      right: -1rem;
-      bottom: 1.25rem;
-      width: 118px;
-      height: 118px;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 50%;
-      background: var(--rose);
-      color: white;
-      text-align: center;
-      font: 700 0.78rem/1.5 Arial, sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transform: rotate(8deg);
-    }
-
-    .menu-category {
-      padding: 5rem 7%;
-    }
-
-    .menu-category.traditional {
-      background: var(--white);
-    }
-
-    .category-heading {
-      max-width: 760px;
-      margin: 0 auto 2.5rem;
-      text-align: center;
-    }
-
-    .category-heading h2 {
-      margin: 0.5rem 0;
-      font-size: clamp(2.3rem, 4vw, 3.5rem);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-    }
-
-    .category-heading p:last-child {
-      color: var(--brown);
-      font: 0.98rem/1.7 Arial, sans-serif;
-    }
-
-    .treat-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .treat-card {
-      overflow: hidden;
-      border: 1px solid #eee2d0;
-      background: var(--cream);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .traditional .treat-card {
-      background: #fffaf2;
-    }
-
-    .treat-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 35px rgba(52, 37, 29, 0.12);
-    }
-
-    .treat-photo {
-      position: relative;
-      height: 230px;
-      overflow: hidden;
-      background: #eadfce;
-    }
-
-    .treat-photo img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .treat-card:hover .treat-photo img {
-      transform: scale(1.06);
-    }
-
-    .treat-tag {
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      padding: 0.4rem 0.65rem;
-      background: rgba(255, 253, 248, 0.92);
-      color: var(--ink);
-      font: 700 0.68rem Arial, sans-serif;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .treat-info {
-      padding: 1.35rem 1.4rem 1.5rem;
-    }
-
-    .treat-info h3 {
-      margin-bottom: 0.4rem;
-      font-size: 1.35rem;
-      font-weight: 400;
-    }
-
-    .treat-info p {
-      color: var(--brown);
-      font: 0.9rem/1.7 Arial, sans-serif;
-    }
-
-    .menu-note {
-      max-width: 700px;
-      margin: 2rem auto 0;
-      color: var(--brown);
-      text-align: center;
-      font: 0.85rem/1.7 Arial, sans-serif;
-    }
-
-    .menu-cta {
-      padding: 4.5rem 7%;
-      background: var(--ink);
-      color: var(--white);
-      text-align: center;
-    }
-
-    .menu-cta h2 {
-      margin: 0.5rem auto 1rem;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 400;
-    }
-
-    .menu-cta p:not(.eyebrow) {
-      margin-bottom: 1.5rem;
-      color: #e7d9c6;
-      font: 0.95rem/1.7 Arial, sans-serif;
-    }
-
-    .menu-cta .button {
-      background: var(--gold);
-      color: var(--ink);
-    }
-
-    .menu-cta .button:hover {
-      background: var(--rose);
-      color: white;
-    }
-
-    @media (max-width: 850px) {
-      .treat-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 700px) {
-      .menu-hero {
-        grid-template-columns: 1fr;
-        padding-top: 3rem;
-      }
-
-      .menu-hero-art,
-      .menu-hero-art img {
-        min-height: 320px;
-        height: 320px;
-      }
-
-      .art-stamp {
-        right: 0;
-      }
-
-      .treat-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .menu-category {
-        padding: 4rem 7%;
-      }
-    }
-  </style>
+  <script src="script.js" defer></script>
+  <!-- Add this before </head> in index.html, menu.html, and order.html. -->
+<script src="script.js" defer></script>
 </head>
-
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Golden Whisk home">
-      <img
-        class="brand-logo"
-        src="logo.png"
-        alt="Golden Whisk logo"
-        width="136"
-        height="136"
-        fetchpriority="high"
-      />
+      <img class="brand-logo" src="golden-whisk-logo.png" alt="Golden Whisk — Whisked to perfection" width="1536" height="1024" fetchpriority="high" />
     </a>
-
     <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="menu.html" aria-current="page">Our treats</a>
       <a href="order.html">Order &amp; visit</a>
     </nav>
-
-    <a class="button button-small" href="order.html">Order now</a>
+    <a class="button button-small header-cta" href="order.html">Order now</a>
   </header>
 
   <main>
@@ -270,24 +28,16 @@
       <div>
         <p class="eyebrow">Freshly baked, beautifully made</p>
         <h1>A little art in every <em>bite</em></h1>
-        <p class="menu-hero-copy">
-          Discover modern bakery favourites and comforting classics, made for
-          sharing, celebrating, and treating yourself.
-        </p>
+        <p>Discover modern bakery favourites and comforting classics, made for sharing, celebrating, and treating yourself.</p>
         <a class="button" href="#modern-treats">Explore the menu</a>
       </div>
-
       <div class="menu-hero-art">
-        <img
-          src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=85"
-          alt="Golden pastries arranged in an artistic bakery display"
-          loading="lazy"
-        />
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=85" alt="Golden pastries arranged in a bakery display" loading="lazy" />
         <span class="art-stamp">Whisked<br />fresh daily</span>
       </div>
     </section>
 
-    <section class="menu-category modern" id="modern-treats">
+    <section class="menu-category" id="modern-treats">
       <div class="category-heading">
         <p class="eyebrow">A fresh twist</p>
         <h2>Modern favourites</h2>
@@ -297,11 +47,7 @@
       <div class="treat-grid">
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85"
-              alt="Flaky croissant with a golden finish"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Flaky croissant with a golden finish" loading="lazy" />
             <span class="treat-tag">Patisserie</span>
           </div>
           <div class="treat-info">
@@ -312,11 +58,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
-              alt="Decorated celebration cake"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Decorated celebration cake" loading="lazy" />
             <span class="treat-tag">Cake</span>
           </div>
           <div class="treat-info">
@@ -327,11 +69,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85"
-              alt="Colourful cupcakes with piped frosting"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85" alt="Colourful cupcakes with piped frosting" loading="lazy" />
             <span class="treat-tag">Small batch</span>
           </div>
           <div class="treat-info">
@@ -342,11 +80,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85"
-              alt="Freshly baked chocolate cookies"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85" alt="Freshly baked chocolate cookies" loading="lazy" />
             <span class="treat-tag">Cookie</span>
           </div>
           <div class="treat-info">
@@ -357,11 +91,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=900&q=85"
-              alt="Freshly baked cinnamon rolls"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=900&q=85" alt="Freshly baked cinnamon rolls" loading="lazy" />
             <span class="treat-tag">Warm &amp; sweet</span>
           </div>
           <div class="treat-info">
@@ -372,11 +102,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"
-              alt="Elegant individual dessert with fruit"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="Elegant individual dessert with fruit" loading="lazy" />
             <span class="treat-tag">Patisserie</span>
           </div>
           <div class="treat-info">
@@ -397,11 +123,7 @@
       <div class="treat-grid">
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85"
-              alt="Fresh bread with a crisp golden crust"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Fresh bread with a crisp golden crust" loading="lazy" />
             <span class="treat-tag">Classic</span>
           </div>
           <div class="treat-info">
@@ -412,11 +134,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85"
-              alt="A batch of crisp, golden biscuits"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85" alt="A batch of crisp bakery biscuits" loading="lazy" />
             <span class="treat-tag">Tea-time</span>
           </div>
           <div class="treat-info">
@@ -427,11 +145,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
-              alt="Rich fruit cake decorated for a celebration"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Rich cake decorated for a celebration" loading="lazy" />
             <span class="treat-tag">Bakery classic</span>
           </div>
           <div class="treat-info">
@@ -442,11 +156,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=900&q=85"
-              alt="Freshly baked rusks and tea-time bakes"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=900&q=85" alt="Fresh tea-time bakery treats" loading="lazy" />
             <span class="treat-tag">Tea-time</span>
           </div>
           <div class="treat-info">
@@ -457,11 +167,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85"
-              alt="Cream-filled sweet bakery pastries"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85" alt="Sweet bakery pastries" loading="lazy" />
             <span class="treat-tag">Sweet treat</span>
           </div>
           <div class="treat-info">
@@ -472,11 +178,7 @@
 
         <article class="treat-card">
           <div class="treat-photo">
-            <img
-              src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85"
-              alt="Rustic loaves baked fresh"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Rustic loaves baked fresh" loading="lazy" />
             <span class="treat-tag">Old favourite</span>
           </div>
           <div class="treat-info">
@@ -486,32 +188,22 @@
         </article>
       </div>
 
-      <p class="menu-note">
-        Availability may vary each day. Message us to ask about today’s fresh bakes
-        or to arrange a celebration order.
-      </p>
+      <p class="menu-note">Availability may vary each day. Message us to ask about today’s fresh bakes or to arrange a celebration order.</p>
     </section>
 
     <section class="menu-cta">
       <p class="eyebrow">Serving Halisahar, Kanchrapara &amp; Kalyani</p>
       <h2>Found your new favourite?</h2>
       <p>We’re open all days. Get in touch to order or request a payment link.</p>
-      <a class="button" href="order.html">Order &amp; visit</a>
+      <a class="button button-gold" href="order.html">Order &amp; visit</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="index.html" aria-label="Golden Whisk home">
-      <img
-        class="brand-logo"
-        src="logo.png"
-        alt="Golden Whisk logo"
-        width="88"
-        height="88"
-        loading="lazy"
-      />
+    <a class="brand footer-brand" href="index.html" aria-label="Golden Whisk home">
+      <img class="brand-logo" src="golden-whisk-logo.png" alt="Golden Whisk — Whisked to perfection" width="1536" height="1024" loading="lazy" />
     </a>
-    <p>Whisked to perfection</p>
+    <span>Whisked to perfection</span>
     <a href="order.html">12, Nripen Sarkar Road, Kanchrapara</a>
   </footer>
 </body>

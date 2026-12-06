@@ -1,433 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="script.js" defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fbf5e9" />
   <title>Golden Whisk — Whisked to perfection</title>
   <link rel="stylesheet" href="styles.css" />
-
-  <style>
-    :root {
-      --cream: #fbf5e9;
-      --ink: #34251d;
-      --brown: #72513d;
-      --gold: #d89a3d;
-      --rose: #d77d62;
-      --white: #fffdf8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--cream);
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .topbar {
-      padding: 0.75rem 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      background: var(--cream);
-    }
-
-    nav {
-      display: flex;
-      gap: 2rem;
-      font-family: Arial, sans-serif;
-      font-size: 0.88rem;
-    }
-
-    nav a:hover {
-      color: var(--rose);
-    }
-
-    .order-link {
-      border: 1px solid var(--ink);
-      padding: 0.65rem 1rem;
-      font-family: Arial, sans-serif;
-      font-size: 0.85rem;
-    }
-
-    .hero {
-      min-height: 660px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 4rem 7%;
-      gap: 3rem;
-      background:
-        radial-gradient(ellipse at 75% 45%, rgba(216, 154, 61, 0.15), transparent 48%),
-        var(--cream);
-    }
-
-    .eyebrow {
-      color: var(--rose);
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      font: 700 0.75rem Arial, sans-serif;
-    }
-
-    h1 {
-      max-width: 600px;
-      margin: 1rem 0;
-      font-size: clamp(3.5rem, 7vw, 6.5rem);
-      font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: -0.05em;
-    }
-
-    h1 em {
-      color: var(--gold);
-      font-weight: 400;
-    }
-
-    .hero-copy {
-      max-width: 440px;
-      margin: 1.5rem 0 2rem;
-      color: var(--brown);
-      font: 1.05rem/1.8 Arial, sans-serif;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 0.95rem 1.4rem;
-      background: var(--ink);
-      color: var(--white);
-      font: 700 0.85rem Arial, sans-serif;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .button:hover {
-      background: var(--rose);
-      transform: translateY(-2px);
-    }
-
-    .hero-art {
-      position: relative;
-      min-height: 470px;
-      display: grid;
-      place-items: center;
-    }
-
-    .hero-art img {
-      width: min(100%, 520px);
-      height: 470px;
-      object-fit: cover;
-      border-radius: 48% 48% 8px 8px;
-      box-shadow: 20px 20px 0 rgba(216, 154, 61, 0.2);
-    }
-
-    .round-note {
-      position: absolute;
-      right: -1rem;
-      bottom: 2rem;
-      width: 125px;
-      height: 125px;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      border-radius: 50%;
-      background: var(--rose);
-      color: white;
-      text-align: center;
-      font-size: 0.9rem;
-      transform: rotate(8deg);
-    }
-
-    section {
-      padding: 6rem 7%;
-    }
-
-    .section-heading {
-      margin-bottom: 2.5rem;
-      text-align: center;
-    }
-
-    h2 {
-      margin-top: 0.5rem;
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-    }
-
-    .menu {
-      background: var(--white);
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .menu-card {
-      padding: 2rem;
-      border: 1px solid #eee2d0;
-      background: var(--cream);
-    }
-
-    .menu-card .icon {
-      font-size: 2rem;
-    }
-
-    .menu-card h3 {
-      margin: 1rem 0 0.45rem;
-      font-size: 1.45rem;
-      font-weight: 400;
-    }
-
-    .menu-card p {
-      color: var(--brown);
-      font: 0.94rem/1.7 Arial, sans-serif;
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      align-items: center;
-      gap: 4rem;
-    }
-
-    .about img {
-      width: 100%;
-      min-height: 360px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-
-    .about-copy p {
-      max-width: 520px;
-      margin: 1.25rem 0 1.75rem;
-      color: var(--brown);
-      font: 1rem/1.9 Arial, sans-serif;
-    }
-
-    .visit {
-      padding: 5rem 7%;
-      background: var(--ink);
-      color: var(--white);
-      text-align: center;
-    }
-
-    .visit h2 {
-      margin-bottom: 1rem;
-    }
-
-    .visit p {
-      margin: 0 auto 1rem;
-      color: #e7d9c6;
-      font-family: Arial, sans-serif;
-    }
-
-    .visit .button {
-      margin-top: 0.75rem;
-      background: var(--gold);
-      color: var(--ink);
-    }
-
-    .visit .button:hover {
-      background: var(--rose);
-      color: white;
-    }
-
-    footer {
-      padding: 1.5rem 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      color: var(--brown);
-      font: 0.8rem Arial, sans-serif;
-    }
-
-    @media (max-width: 760px) {
-      .topbar {
-        flex-wrap: wrap;
-      }
-
-      nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-
-      .hero,
-      .about {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 3rem;
-      }
-
-      .hero-art {
-        min-height: 350px;
-      }
-
-      .hero-art img {
-        height: 350px;
-      }
-
-      .round-note {
-        right: 0;
-      }
-
-      .menu-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about {
-        gap: 2rem;
-      }
-
-      footer {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
+  <script src="script.js" defer></script>
+  <!-- Add this before </head> in index.html, menu.html, and order.html. -->
+<script src="script.js" defer></script>
 </head>
-
 <body>
-  <header class="topbar">
+  <header class="site-header">
     <a class="brand" href="index.html" aria-label="Golden Whisk home">
-      <img
-        class="brand-logo"
-        src="logo.png"
-        alt="Golden Whisk logo"
-        width="136"
-        height="136"
-        fetchpriority="high"
-      />
+      <img class="brand-logo" src="golden-whisk-logo.png" alt="Golden Whisk — Whisked to perfection" width="1536" height="1024" fetchpriority="high" />
     </a>
-
     <nav aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="menu.html">Our treats</a>
       <a href="order.html">Order &amp; visit</a>
     </nav>
-
-    <a class="order-link" href="order.html">Get in touch</a>
+    <a class="button button-small header-cta" href="order.html">Order now</a>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div>
+    <section class="hero home-hero">
+      <div class="hero-copy">
         <p class="eyebrow">Fresh from our oven</p>
         <h1>Whisked to <em>perfection</em></h1>
-        <p class="hero-copy">
-          Small-batch bakes, golden pastries, and little moments of joy—
-          made fresh with care and a generous sprinkle of love.
-        </p>
+        <p>Small-batch bakes, golden pastries, and little moments of joy—made fresh with care and a generous sprinkle of love.</p>
         <a class="button" href="menu.html">Explore our treats</a>
       </div>
-
       <div class="hero-art">
-        <img
-          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85"
-          alt="Freshly baked artisan bread"
-        />
-        <div class="round-note">Made fresh<br />every day</div>
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85" alt="Freshly baked artisan bread" />
+        <span class="round-note">Made fresh<br />every day</span>
       </div>
     </section>
 
-    <section class="menu" id="menu">
+    <section class="menu-preview">
       <div class="section-heading">
         <p class="eyebrow">A little something for everyone</p>
         <h2>From our oven</h2>
       </div>
-
       <div class="menu-grid">
         <article class="menu-card">
-          <div class="icon" aria-hidden="true">🥐</div>
+          <span class="menu-icon" aria-hidden="true">🥐</span>
           <h3>Buttery pastries</h3>
           <p>Flaky, golden layers baked to make your morning a little brighter.</p>
         </article>
-
         <article class="menu-card">
-          <div class="icon" aria-hidden="true">🍰</div>
+          <span class="menu-icon" aria-hidden="true">🍰</span>
           <h3>Celebration cakes</h3>
           <p>Beautifully finished cakes for birthdays, gatherings, and just because.</p>
         </article>
-
         <article class="menu-card">
-          <div class="icon" aria-hidden="true">🍪</div>
+          <span class="menu-icon" aria-hidden="true">🍪</span>
           <h3>Cookies &amp; treats</h3>
-          <p>Sweet, homemade favourites with a soft centre and crisp edges.</p>
+          <p>Sweet homemade favourites with soft centres and crisp edges.</p>
         </article>
       </div>
-
-      <p style="text-align:center; margin-top:2rem;">
-        <a class="button" href="menu.html">See the full menu</a>
-      </p>
+      <p class="center-link"><a class="button" href="menu.html">See the full menu</a></p>
     </section>
 
-    <section class="about" id="about">
-      <img
-        src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=85"
-        alt="Golden croissants fresh from the bakery"
-        loading="lazy"
-      />
-
+    <section class="about">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=85" alt="Golden pastries fresh from the bakery" loading="lazy" />
       <div class="about-copy">
         <p class="eyebrow">A pinch of joy in every bite</p>
         <h2>Baked with heart</h2>
-        <p>
-          At Golden Whisk, we believe the best days begin with something warm
-          from the oven. We bring together thoughtful ingredients, time-honoured
-          recipes, and a little creativity to make treats worth slowing down for.
-        </p>
+        <p>At Golden Whisk, we believe the best days begin with something warm from the oven. We bring together thoughtful ingredients, time-honoured recipes, and a little creativity to make treats worth slowing down for.</p>
         <a class="button" href="order.html">Come say hello</a>
       </div>
     </section>
 
-    <section class="visit" id="visit">
+    <section class="visit">
       <p class="eyebrow">Your next favourite treat is waiting</p>
       <h2>Let’s make today a little sweeter.</h2>
-      <p>Open all days</p>
+      <p><strong>Open all days</strong></p>
       <p>Serving Halisahar, Kanchrapara, and Kalyani only</p>
       <p>12, Nripen Sarkar Road, Kanchrapara</p>
-      <a class="button" href="order.html">Order &amp; visit</a>
-      <br />
-      <a
-        class="button"
-        href="https://wa.me/918336068750?text=Hello%20Golden%20Whisk%2C%20please%20send%20me%20a%20payment%20link."
-      >Request a payment link</a>
+      <a class="button button-gold" href="order.html">Order &amp; visit</a>
     </section>
   </main>
 
-  <footer>
-    <a class="brand" href="index.html" aria-label="Golden Whisk home">
-      <img
-        class="brand-logo"
-        src="logo.png"
-        alt="Golden Whisk logo"
-        width="88"
-        height="88"
-        loading="lazy"
-      />
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html" aria-label="Golden Whisk home">
+      <img class="brand-logo" src="golden-whisk-logo.png" alt="Golden Whisk — Whisked to perfection" width="1536" height="1024" loading="lazy" />
     </a>
     <span>© 2026 Golden Whisk</span>
     <span>Whisked to perfection</span>
