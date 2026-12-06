@@ -384,3 +384,145 @@ h1 em {
     padding-top: 3.5rem;
   }
 }
+
+/* Subtle sticky header treatment */
+.topbar,
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.topbar.is-scrolled,
+.site-header.is-scrolled {
+  background: rgba(251, 245, 233, 0.96);
+  box-shadow: 0 8px 24px rgba(52, 37, 29, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Scroll-in reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s ease var(--reveal-delay, 0ms),
+    transform 0.65s ease var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating WhatsApp order button */
+.floating-whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.15rem;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: #198754;
+  color: white;
+  box-shadow: 0 8px 24px rgba(25, 80, 50, 0.28);
+  font: 700 0.88rem Arial, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease,
+    background 0.2s ease;
+}
+
+.floating-whatsapp.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.floating-whatsapp:hover {
+  background: #126b42;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.floating-whatsapp:focus-visible,
+.back-to-top:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Back-to-top button */
+.back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 88px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 6px 18px rgba(52, 37, 29, 0.2);
+  font: 700 1.25rem Arial, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease,
+    background 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--rose);
+}
+
+@media (max-width: 600px) {
+  .floating-whatsapp {
+    right: 14px;
+    bottom: 14px;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  .back-to-top {
+    right: 20px;
+    bottom: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .floating-whatsapp,
+  .back-to-top {
+    transition: none;
+  }
+}
